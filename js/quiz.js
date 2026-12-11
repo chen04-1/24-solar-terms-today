@@ -1,0 +1,1 @@
+document.querySelector('#quiz').onsubmit=e=>{e.preventDefault();let answer=new FormData(e.target).get('answer');document.querySelector('#quizResult').textContent=answer==='b'?'回答正确！节气按太阳黄经每隔15°划分。':'再想一想：节气按太阳黄经每隔15°划分。'};

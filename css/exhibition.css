@@ -1,0 +1,46 @@
+/* 首页自然艺术展览 */
+.exhibition.wrap{max-width:1500px;display:grid;grid-template-columns:minmax(0,1.13fr) minmax(330px,.72fr);gap:clamp(65px,9vw,160px);padding:clamp(95px,10vw,155px) 7% 150px;align-items:start;background:#f2f0e8}
+.exhibition-art{min-width:0}.exhibition-art>.eyebrow{margin:0 0 35px;color:#9c8765}.exhibition-art h2{font-family:"Songti SC","STSong","SimSun",serif;font-size:clamp(38px,3.8vw,59px);line-height:1.45;letter-spacing:.05em;margin:0;color:#29463e}.exhibition-art h2 em{font-style:normal;color:#83978a}
+.art-intro{display:flex;align-items:baseline;gap:26px;margin:30px 0 38px}.art-intro span{font-size:10px;letter-spacing:.22em;color:#a28b65;white-space:nowrap}.art-intro p{font-size:13px;color:#6c7f73;line-height:1.8;margin:0;max-width:280px}
+.art-composition{position:relative;padding:0 13% 12% 0}.art-composition figure{margin:0;overflow:hidden;background:#d4dfd8}.art-main{position:relative;aspect-ratio:4/3;box-shadow:0 24px 65px #30483c18}.art-composition img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .7s}.art-main:hover img,.art-detail:hover img{transform:scale(1.055)}.art-light{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#f5eddc38 48%,transparent 61%);transform:translateX(-100%);animation:exhibit-light 11s ease-in-out infinite}.art-particles{position:absolute;inset:5% 5% auto auto;color:#fff;font-size:18px;letter-spacing:1em;opacity:.65;pointer-events:none;animation:exhibit-drift 9s ease-in-out infinite}.exhibition[data-season="春"] .art-particles{color:#f6d9d6}.exhibition[data-season="夏"] .art-particles{color:#f9edbb}.exhibition[data-season="秋"] .art-particles{color:#e4bb79}.exhibition[data-season="冬"] .art-particles{color:#fff}
+.art-detail{position:absolute;right:0;bottom:0;width:37%;aspect-ratio:4/5;border:8px solid #f2f0e8;box-shadow:0 18px 45px #30483c26}.art-detail img{object-position:78% center;transform:scale(1.4)}.art-detail:hover img{transform:scale(1.48)}.art-detail figcaption{position:absolute;bottom:12px;left:12px;right:12px;color:#fff;font-size:9px;letter-spacing:.1em;text-shadow:0 1px 7px #192f2d}.art-index{position:absolute;bottom:1%;left:0;color:#9b8c70;font-size:9px;letter-spacing:.22em;line-height:1.8}
+.exhibition-content{padding-top:65px;color:#3d554c}.exhibition-heading{border-bottom:1px solid #cdd7cd;padding-bottom:25px}.exhibition-heading h3{font:400 clamp(52px,5vw,76px)/1.2 "Songti SC","STSong","SimSun",serif;letter-spacing:.16em;margin:24px 0 12px;color:#29463e}.exhibit-date{font-size:12px;letter-spacing:.08em;color:#829184;margin:0}.exhibit-description{font-size:16px;line-height:2.1;margin:28px 0 36px;color:#526a5d}.exhibit-label{display:block;color:#a18a66;font-size:10px;letter-spacing:.16em;font-weight:400}.hou-list{list-style:none;padding:0;margin:18px 0 34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.hou-list li{border-left:1px solid #b7c8b7;padding:3px 0 3px 14px;min-width:0}.hou-list span{display:block;color:#8c9b8e;font-size:11px;margin-bottom:9px}.hou-list b,.traditions b{font-family:"Songti SC","SimSun",serif;font-size:16px;line-height:1.6;font-weight:400}.traditions{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #d3ddd3;border-bottom:1px solid #d3ddd3;gap:15px;padding:17px 0}.traditions p{margin:0}.traditions b{display:block;margin-top:8px}.exhibit-verse{position:relative;margin:30px 0 0;padding-left:25px}.exhibit-verse>span{position:absolute;left:0;top:-12px;color:#c5b48e;font:48px serif}.exhibit-verse p{font:20px/1.8 "Songti SC","SimSun",serif;margin:0}.exhibit-verse cite{display:block;font-style:normal;color:#8a9a8b;font-size:11px;margin-top:10px}.exhibit-note{font-size:11px;color:#87968b;margin:22px 0 0}.exhibit-link{font-size:13px;color:#35564a;margin-top:26px}.exhibit-link span{margin-left:20px}
+.exhibition.reveal .art-composition,.exhibition.reveal .exhibition-content{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s ease}.exhibition.reveal.visible .art-composition,.exhibition.reveal.visible .exhibition-content{opacity:1;transform:none}.exhibition.reveal .exhibition-content{transition-delay:.18s}
+.exhibition.reveal .exhibition-content>*{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}.exhibition.reveal.visible .exhibition-content>*{opacity:1;transform:none}.exhibition.reveal.visible .exhibition-content>*:nth-child(2){transition-delay:.12s}.exhibition.reveal.visible .exhibition-content>*:nth-child(3){transition-delay:.2s}.exhibition.reveal.visible .exhibition-content>*:nth-child(4){transition-delay:.28s}.exhibition.reveal.visible .exhibition-content>*:nth-child(n+5){transition-delay:.36s}
+@keyframes exhibit-light{0%,15%{transform:translateX(-110%)}55%,100%{transform:translateX(110%)}}@keyframes exhibit-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-15px,20px)}}
+@media(max-width:900px){.exhibition.wrap{grid-template-columns:1fr;gap:55px;padding:85px 7% 100px}.exhibition-content{padding-top:0;max-width:650px}.art-composition{max-width:700px}}
+@media(max-width:520px){.exhibition.wrap{padding:70px 6% 85px;gap:45px}.exhibition-art h2{font-size:34px}.art-intro{display:block;margin:22px 0 26px}.art-intro p{margin-top:10px}.art-detail{border-width:5px;width:39%}.exhibition-heading h3{font-size:54px}.hou-list{gap:5px}.hou-list li{padding-left:9px}.hou-list b{font-size:14px}.exhibit-verse p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.art-light,.art-particles{animation:none}.exhibition.reveal .art-composition,.exhibition.reveal .exhibition-content,.exhibition.reveal .exhibition-content>*{opacity:1;transform:none;transition:none}}
+/* Homepage seasonal exhibit: large single image, balanced editorial columns */
+.exhibition.wrap{grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:clamp(34px,5vw,78px);align-items:center;padding:clamp(72px,8vw,118px) clamp(28px,6vw,88px) clamp(88px,10vw,140px)}
+.exhibition-art,.exhibition-content{min-width:0}
+.art-composition{padding:0;min-height:0}
+.art-main{aspect-ratio:1.08/1;min-height:360px;overflow:hidden;border-radius:2px;box-shadow:0 28px 72px #30483c24}
+.art-composition img{object-fit:cover;object-position:center}
+.art-detail{display:none}
+.art-index{left:14px;bottom:14px;z-index:1;color:#fff;text-shadow:0 1px 10px #172d2acc}
+.art-particles{z-index:1}
+.exhibition-content{padding-top:0;max-width:560px}
+.exhibition-heading{padding-bottom:22px}
+.exhibition-heading h3{margin:16px 0 10px}
+.exhibit-description{margin:22px 0 26px}
+.hou-list{gap:14px;margin:16px 0 26px}
+.hou-list li{padding-left:12px}
+.traditions{gap:18px;padding:16px 0}
+.exhibit-verse{padding:14px 0 0 28px;margin-top:22px;border-top:1px solid #d3ddd3}
+.exhibit-verse>span{top:3px;font-size:36px}
+.exhibit-verse p{line-height:1.65}
+.exhibit-note{margin-top:18px}
+.exhibition.reveal .art-composition,.exhibition.reveal .exhibition-content{transform:translateY(12px)}
+@media(max-width:720px){.exhibition.wrap{grid-template-columns:minmax(0,1fr);gap:40px;padding:72px 6% 92px}.exhibition-content{max-width:680px}.art-main{aspect-ratio:1.15/1;min-height:260px}.exhibition-content{padding-top:0}}
+@media(max-width:520px){.art-main{aspect-ratio:4/3;min-height:0}.exhibit-verse{margin-top:20px}.exhibition-heading h3{font-size:50px}}
+/* Lock the 58/42 split and keep all right-column copy clear of the image. */
+.exhibition.wrap{grid-template-columns:minmax(0,58fr) minmax(0,42fr);column-gap:clamp(42px,5vw,72px);overflow:clip}
+.exhibition-art{width:100%;min-width:0}
+.art-composition{width:100%;max-width:100%;overflow:visible}
+.art-main{display:block;width:100%;max-width:100%;box-sizing:border-box}
+.exhibition-content{width:100%;min-width:0;padding-left:clamp(8px,1.2vw,18px)}
+@media(max-width:720px){.exhibition.wrap{grid-template-columns:minmax(0,1fr);column-gap:0}.exhibition-content{padding-left:0}}
+.exhibit-verse{padding-left:48px}
+.exhibit-verse>span{left:2px;top:5px;font-size:30px;line-height:1;transform:none}
+@media(max-width:520px){.exhibit-verse{padding-left:42px}.exhibit-verse>span{left:0;top:5px;font-size:28px}}

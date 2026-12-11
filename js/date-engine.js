@@ -1,0 +1,8 @@
+// 低精度太阳黄经近似计算；结果不是精确天文历表。
+function longitude(d){let n=d.getTime()/86400000+2440587.5-2451545;let L=(280.460+0.9856474*n)%360,g=(357.528+0.9856003*n)*Math.PI/180;return (L+1.915*Math.sin(g)+0.020*Math.sin(2*g)+360)%360}
+// 香港天文台 2026 年历，香港时间 UTC+8，精度为分钟。
+const hko2026=['02-04T04:02','02-18T23:52','03-05T21:59','03-20T22:46','04-05T02:40','04-20T09:39','05-05T19:49','05-21T08:37','06-05T23:48','06-21T16:25','07-07T09:57','07-23T03:13','08-07T19:43','08-23T10:19','09-07T22:41','09-23T08:05','10-08T14:29','10-23T17:38','11-07T17:52','11-22T15:23','12-07T10:53','12-22T04:50','01-05T16:23','01-20T09:45'];
+function termVerified(year,i){return year+(i>=22?1:0)===2026}
+const termDateCache=new Map();let cachedYear=null,cachedTerms=[];
+function termDate(year,i){const key=year+':'+i;if(termDateCache.has(key))return new Date(termDateCache.get(key));let month=Math.floor((i+2)/2)%12, y=year+(i>=22?1:0), result;if(termVerified(year,i))result=new Date('2026-'+hko2026[i]+':00+08:00');else{let guess=new Date(Date.UTC(y,month, i%2?20:5,12));let target=(315+i*15)%360;let lo=guess.getTime()-8*86400000,hi=guess.getTime()+8*86400000;for(let k=0;k<35;k++){let m=(lo+hi)/2,delta=((longitude(new Date(m))-target+540)%360)-180;if(delta<0)lo=m;else hi=m}result=new Date((lo+hi)/2)}termDateCache.set(key,result.getTime());return result}
+function currentTerm(now=new Date()){let year=now.getFullYear();if(cachedYear!==year){cachedYear=year;cachedTerms=[];for(let y=year-1;y<=year+1;y++)for(let i=0;i<24;i++)cachedTerms.push({i,year:y,verified:termVerified(y,i),date:termDate(y,i)});cachedTerms.sort((a,b)=>a.date-b.date)}let n=cachedTerms.findIndex(x=>x.date>now);return {current:cachedTerms[n-1],next:cachedTerms[n]}}

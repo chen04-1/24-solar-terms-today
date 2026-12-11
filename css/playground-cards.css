@@ -1,0 +1,16 @@
+.game-grid{gap:28px}
+.game-card{display:flex;flex-direction:column;min-width:0;background:#fafaf3;border:1px solid #d4ded0;box-shadow:0 10px 26px #25483f0c;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.game-card:hover,.game-card:focus-visible{transform:translateY(-6px);border-color:#c5a36a;box-shadow:0 22px 45px #25483f20}
+.game-card .game-card__media{position:relative;margin:0;overflow:hidden;background:#dce7dc;aspect-ratio:16/10}
+.game-card .game-card__media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
+.game-card:hover .game-card__media img,.game-card:focus-visible .game-card__media img{transform:scale(1.05)}
+.game-card .game-card__number{position:absolute;top:16px;left:16px;border:1px solid #f3edd380;background:#24453dd9;padding:8px 10px;color:#fff;line-height:1;font:12px serif;letter-spacing:.12em}
+.game-card .game-card__body{display:flex;flex:1;flex-direction:column;padding:25px 26px 28px}
+.game-card__body small{font-size:10px;letter-spacing:.18em;color:#a98752}
+.game-card__body h3{font:26px 'Songti SC','SimSun',serif;margin:13px 0}
+.game-card__body p{color:#62786b;line-height:1.8;margin:0;min-height:3.6em}
+.game-card .game-card__meta{display:flex;justify-content:space-between;gap:8px;margin:20px 0;padding-top:15px;border-top:1px solid #dce5d9;font-size:11px;color:#758c7c}
+.game-card .game-card__meta span{padding:0;border:0;font-size:inherit}
+.game-card .game-card__enter{align-self:flex-start;border:0;border-bottom:1px solid #bfa578;padding:0 0 6px;margin-top:auto;color:#375c4c;font-size:12px}
+@media(max-width:600px){.game-grid{gap:18px}.game-card .game-card__body{padding:22px}.game-card__body p{min-height:0}.game-card .game-card__meta{margin:18px 0}}
+@media(prefers-reduced-motion:reduce){.game-card,.game-card .game-card__media img{transition:none}}

@@ -1,0 +1,45 @@
+/* 四季飘落物：背景之上、文字之下，动画只改变 transform 与 opacity。 */
+.season-fall{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;contain:layout paint}
+.fall-item{position:absolute;top:-8%;left:var(--x);width:18px;height:18px;opacity:0;animation:season-fall var(--duration) linear var(--delay) infinite;transform-origin:center}
+.depth-0{opacity:.36;--alpha:.38}.depth-1{--alpha:.65}.depth-2{--alpha:.88}
+.season-fall.is-paused .fall-item{animation-play-state:paused}
+@keyframes season-fall{0%{opacity:0;transform:translate3d(0,-4vh,0) rotate(var(--angle)) scale(var(--size))}10%{opacity:var(--alpha)}48%{transform:translate3d(var(--drift),36vh,0) rotate(calc(var(--angle) + 160deg)) rotateY(45deg) scale(var(--size))}88%{opacity:var(--alpha)}100%{opacity:0;transform:translate3d(-25px,90vh,0) rotate(calc(var(--angle) + 340deg)) rotateY(100deg) scale(var(--size))}}
+.fall-petal,.fall-lotus{width:15px;height:21px;border-radius:80% 12% 75% 18%;background:linear-gradient(135deg,#fff5f1 5%,#f8c9cb 55%,#d78a9c);box-shadow:inset -2px -2px 3px #ba728066,0 2px 3px #302b2a30}
+.fall-petal::after,.fall-lotus::after{content:'';position:absolute;left:48%;top:12%;height:75%;width:1px;background:linear-gradient(transparent,#d88e9a99,transparent);transform:rotate(23deg)}
+.fall-lotus{width:18px;height:26px;border-radius:80% 15% 75% 20%;background:linear-gradient(130deg,#fff6ef,#f7bdc6 55%,#c56d82)}
+.fall-leaf,.fall-brownleaf{width:18px;height:12px;border-radius:90% 0 90% 0;background:linear-gradient(150deg,#cbe9a1,#6fa05a 62%,#3e7148);box-shadow:inset 0 1px 2px #e6f5c6,0 2px 3px #263c3444}
+.fall-leaf::after,.fall-brownleaf::after{content:'';position:absolute;left:9%;top:48%;width:85%;height:1px;background:#ebf1bf99;transform:rotate(-25deg)}
+.fall-brownleaf{background:linear-gradient(145deg,#e1be7c,#a46b3b 65%,#6a4731)}
+.fall-ginkgo{width:22px;height:19px;clip-path:polygon(50% 100%,44% 73%,10% 65%,0 40%,7% 10%,30% 0,48% 22%,52% 22%,70% 0,93% 10%,100% 40%,90% 65%,56% 73%);background:repeating-conic-gradient(from 175deg at 50% 95%,#d4a442 0 3deg,#f6d779 4deg 9deg);filter:drop-shadow(0 2px 1px #47351966)}
+.fall-maple,.fall-darkmaple{width:22px;height:23px;clip-path:polygon(50% 0,58% 25%,78% 10%,75% 33%,100% 27%,84% 49%,96% 58%,68% 65%,66% 83%,54% 74%,50% 100%,46% 74%,34% 83%,32% 65%,4% 58%,16% 49%,0 27%,25% 33%,22% 10%,42% 25%);background:linear-gradient(145deg,#f5b277,#d4583b 53%,#873930);filter:drop-shadow(0 2px 1px #3a201f77)}
+.fall-darkmaple{background:linear-gradient(145deg,#d88c77,#9b3d36 50%,#562d31)}
+.fall-drop{width:12px;height:16px;border-radius:70% 15% 70% 70%;transform:rotate(-45deg);background:radial-gradient(circle at 32% 28%,#fff 0 8%,#e5faffbb 15%,#8fc3d477 55%,#d9f4ff99 80%);box-shadow:inset -1px -2px 3px #457a9777,0 1px 4px #e3faff88}
+.fall-rain{width:3px;height:28px;border-radius:80% 80% 55% 55%;background:linear-gradient(transparent,#effaffbb 65%,#fff);box-shadow:1px 0 2px #d8f4ff88}
+.fall-catkin{width:15px;height:15px;border-radius:50%;background:radial-gradient(ellipse,#fff 0 12%,#fcfff4b0 16%,transparent 65%);box-shadow:0 0 2px #fff}
+.fall-catkin::before,.fall-catkin::after{content:'';position:absolute;inset:6px 0;background:linear-gradient(90deg,transparent,#fff,transparent);transform:rotate(45deg)}.fall-catkin::after{transform:rotate(-45deg)}
+.fall-grain{width:8px;height:16px;border-radius:70% 15% 70% 20%;background:linear-gradient(110deg,#fff0a8,#c9a65c 65%,#866a38);box-shadow:inset 1px 0 #fff8c5}
+.fall-awn{width:2px;height:25px;background:linear-gradient(#f7e3aa,#ac8744);transform:rotate(25deg)}.fall-awn::before,.fall-awn::after{content:'';position:absolute;bottom:4px;width:2px;height:16px;background:#ddc486;transform-origin:bottom;transform:rotate(32deg)}.fall-awn::after{transform:rotate(-32deg)}
+.fall-lotusleaf{width:21px;height:19px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#9dc28b 0 2deg,#58885e 3deg 27deg);box-shadow:inset 0 0 3px #d1edc0,0 2px 4px #203f3444;clip-path:polygon(50% 50%,78% 0,100% 20%,100% 80%,75% 100%,25% 100%,0 80%,0 20%,22% 0)}
+.fall-glimmer{width:13px;height:13px;background:radial-gradient(ellipse at center,#fffbe4 0 12%,#f6e8b199 28%,transparent 70%);box-shadow:0 0 5px #f6e8b188}
+.fall-firefly{width:14px;height:12px;background:radial-gradient(ellipse at 50% 50%,#fffbd3 0 13%,#e4dc8499 20%,transparent 67%);box-shadow:0 0 6px #f7e5a3aa;border-radius:50%}
+.fall-insect{width:18px;height:15px;background:radial-gradient(ellipse 3px 5px at 50% 60%,#384d35 95%,transparent),radial-gradient(ellipse 5px 3px at 26% 35%,#d9e7c7bb 90%,transparent),radial-gradient(ellipse 5px 3px at 74% 35%,#d9e7c7bb 90%,transparent);filter:drop-shadow(0 1px 1px #17291e88)}
+.fall-firefly,.fall-insect{top:45%;animation-name:season-fly}
+@keyframes season-fly{0%,100%{opacity:0;transform:translate3d(0,10vh,0) rotate(-12deg) scale(var(--size))}20%{opacity:var(--alpha)}50%{opacity:calc(var(--alpha) * .6);transform:translate3d(var(--drift),-12vh,0) rotate(15deg) scale(var(--size))}80%{opacity:var(--alpha)}}
+.fall-snow,.fall-crystal{width:24px;height:24px}
+.fall-snow span,.fall-crystal span{position:absolute;left:11px;top:1px;width:2px;height:22px;background:linear-gradient(#fff,#d5f1ff,#fff);border-radius:2px;box-shadow:0 0 2px #fff}
+.fall-snow span:nth-child(2),.fall-crystal span:nth-child(2){transform:rotate(60deg)}.fall-snow span:nth-child(3),.fall-crystal span:nth-child(3){transform:rotate(120deg)}
+.fall-snow span::before,.fall-snow span::after,.fall-crystal span::before,.fall-crystal span::after{content:'';position:absolute;left:-3px;width:7px;height:7px;border-top:1px solid #effcff;border-left:1px solid #effcff;transform:rotate(45deg)}
+.fall-snow span::before,.fall-crystal span::before{top:3px}.fall-snow span::after,.fall-crystal span::after{bottom:3px;transform:rotate(225deg)}
+.fall-crystal{opacity:.6}.fall-crystal span{background:#c6ecf5;box-shadow:0 0 2px #d9fcff}
+.fall-mist{width:60px;height:14px;border-radius:50%;background:radial-gradient(ellipse,#e9faff77,transparent 70%)}
+.fall-osmanthus{width:13px;height:13px;background:radial-gradient(ellipse at 50% 20%,#fce7a2 0 18%,transparent 21%),radial-gradient(ellipse at 80% 50%,#ebc774 0 18%,transparent 21%),radial-gradient(ellipse at 50% 80%,#d7aa55 0 18%,transparent 21%),radial-gradient(ellipse at 20% 50%,#f2d586 0 18%,transparent 21%);filter:drop-shadow(0 1px 1px #58462966)}
+.season-fall[data-term="1"]::after,.season-fall[data-term="11"]::after{content:'';position:absolute;right:18%;bottom:12%;width:150px;height:30px;border:1px solid #e2f7f977;border-radius:50%;animation:season-ripple 5s ease-out infinite}
+.season-fall[data-term="2"]::after{content:'';position:absolute;inset:0;background:#e4f4f8;opacity:0;animation:season-flash 9s linear infinite}
+.season-fall[data-term="9"]::after,.season-fall[data-term="10"]::after,.season-fall[data-term="13"]::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 15%,#f5d79b55,transparent 45%);animation:season-light 9s ease-in-out infinite alternate}
+.season-fall[data-term="14"]::after,.season-fall[data-term="23"]::after{content:'';position:absolute;left:38%;right:-20%;bottom:10%;height:90px;background:radial-gradient(ellipse,#ecf6f640,transparent 70%);animation:season-mist 15s ease-in-out infinite alternate}
+.season-fall.is-paused::after{animation-play-state:paused}
+@keyframes season-ripple{from{opacity:.6;transform:scale(.3)}to{opacity:0;transform:scale(2)}}
+@keyframes season-flash{0%,93%,96%,100%{opacity:0}94%,95%{opacity:.12}}
+@keyframes season-light{to{opacity:.3;transform:translateX(-4%)}}
+@keyframes season-mist{to{transform:translateX(-12%)}}
+@media(prefers-reduced-motion:reduce){.season-fall{display:none}}

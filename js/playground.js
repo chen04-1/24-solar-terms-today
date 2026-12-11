@@ -1,0 +1,1 @@
+if(GameData){document.querySelector('#todayChallenge').textContent=terms[currentTerm().current.i].name;document.querySelector('#unlockedCount').textContent=GameData.read().unlocked.length+' / 24';document.querySelector('#streak').textContent=GameData.streak()+' 天'}

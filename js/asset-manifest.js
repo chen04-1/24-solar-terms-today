@@ -1,0 +1,1 @@
+const photoAssets = ["bailu", "chunfen", "chushu", "dahan", "dashu", "daxue", "dongzhi", "guyu", "hanlu", "jingzhe", "lichun", "lidong", "liqiu", "lixia", "mangzhong", "qingming", "qiufen", "shuangjiang", "xiaohan", "xiaoman", "xiaoshu", "xiaoxue", "xiazhi", "yushui"];

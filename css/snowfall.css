@@ -1,0 +1,20 @@
+/* 首页大雪：三组 CSS 雪晶。每一片由三根直径构成六条对称主枝。 */
+.hero{background-image:linear-gradient(90deg,#edf4f5ad,#edf4f510),url('../images/backgrounds/daxue-light.jpg');background-size:cover;background-position:center}
+.hero:has(#particles[data-scene="20"]){background-image:linear-gradient(90deg,#edf4f533,#edf4f500),url('../images/backgrounds/daxue-light.jpg');background-size:cover;background-position:center}
+.snowfall{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;visibility:hidden;contain:layout paint}
+.hero:has(#particles[data-scene="20"]) .snowfall{visibility:visible}
+.snow-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.snowflake{position:absolute;left:var(--left);top:-50px;width:var(--size);height:var(--size);opacity:var(--opacity);animation:snowfall-drop var(--duration) linear var(--delay) infinite}
+.snow-crystal{position:relative;display:block;width:100%;height:100%;animation:snowfall-sway var(--sway-duration) ease-in-out var(--delay) infinite alternate;filter:drop-shadow(0 1px 1px #496b7b9c)}
+.snow-crystal::before{content:"";position:absolute;left:50%;top:50%;width:15%;height:15%;border:1px solid #fff;transform:translate(-50%,-50%) rotate(45deg);background:#edfaff}
+.snow-arm{position:absolute;left:50%;top:50%;width:90%;height:1.5px;transform:translate(-50%,-50%) rotate(var(--angle));background:linear-gradient(90deg,#e5f7ff,#fff 40%,#fff 60%,#dceffa);box-shadow:0 0 2px #f4ffff}
+.snow-arm::before,.snow-arm::after{content:"";position:absolute;top:50%;width:23%;height:calc(var(--size) * .18);border-top:1px solid #f8ffff;border-right:1px solid #f8ffff;box-shadow:1px -1px 0 #a9cbd140}
+.snow-arm::before{left:17%;transform:translate(-50%,-50%) rotate(-135deg)}.snow-arm::after{left:83%;transform:translate(-50%,-50%) rotate(45deg)}
+.snow-layer--far .snow-crystal{filter:blur(.3px) drop-shadow(0 1px 1px #527282)}
+.snow-layer--near .snow-crystal{filter:drop-shadow(0 1px 2px #507383b5)}
+.hero:not(:has(#particles[data-scene="20"])) .snowflake,.hero:not(:has(#particles[data-scene="20"])) .snow-crystal{animation-play-state:paused}
+.snowfall.is-background .snowflake,.snowfall.is-background .snow-crystal,.hero:has(#pause[aria-pressed="true"]) .snowflake,.hero:has(#pause[aria-pressed="true"]) .snow-crystal{animation-play-state:paused}
+@keyframes snowfall-drop{from{transform:translate3d(0,-5vh,0)}to{transform:translate3d(0,calc(100vh + 90px),0)}}
+@keyframes snowfall-sway{from{transform:translate3d(calc(var(--drift) * -1),0,0) rotate(var(--rotation))}to{transform:translate3d(var(--drift),0,0) rotate(calc(var(--rotation) + var(--spin)))}}
+@media(max-width:700px){.snow-layer .snowflake:nth-child(n+7){display:none}}
+@media(prefers-reduced-motion:reduce){.snowflake{top:var(--still-y);transform:none!important;animation:none!important}.snow-crystal{animation:none!important}}

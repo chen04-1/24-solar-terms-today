@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><pre id="result">pending</pre><div id="frames"></div><script>
+const pages=['index.html','calendar.html','seasons.html','culture.html','about.html'];const result=[];let remaining=pages.length;for(const page of pages){let f=document.createElement('iframe');f.style.cssText='width:390px;height:844px;border:0';f.src=page;f.onload=()=>{let d=f.contentDocument;result.push({page,viewport:d.documentElement.clientWidth,scroll:d.documentElement.scrollWidth,ok:d.documentElement.scrollWidth<=d.documentElement.clientWidth});if(!--remaining)document.querySelector('#result').textContent=JSON.stringify(result)};document.querySelector('#frames').append(f)}
+</script>

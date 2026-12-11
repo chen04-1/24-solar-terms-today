@@ -1,0 +1,1 @@
+if(GameData){document.querySelectorAll('[data-user]').forEach(el=>el.textContent=GameData.user==='__solar_guest__'?'游客':GameData.user);document.querySelectorAll('[data-score]').forEach(el=>el.textContent=GameData.read().score);document.querySelectorAll('[data-logout]').forEach(el=>el.addEventListener('click',()=>{DemoAuth.logout();location.assign('about.html')}))}
