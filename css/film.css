@@ -1,0 +1,186 @@
+/* 视频播放按钮 */
+.play-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: color .25s, background .25s;
+}
+.play-mark::before, .chapters button::after {
+  content: "";
+  width: 10px;
+  height: 12px;
+  margin-left: 2px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.film-cover:hover .play-mark {
+  background: #fff9e9;
+  color: #153f38;
+}
+/* 影像与选章 */
+.film, .demo {
+  --gold: #e4c58c;
+  --mist: #c1d3c9;
+  --hairline: #f0e8cc38;
+  background: radial-gradient(ellipse at 20% 5%, #2d514b, transparent 66%), #142f2d;
+  color: #fbf6e7;
+}
+.film-layout {
+  width: min(88%, 1440px);
+  margin: auto;
+  padding: clamp(56px, 6vw, 104px) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) minmax(306px, 1fr);
+  column-gap: clamp(34px, 5vw, 92px);
+  row-gap: 24px;
+  grid-template-areas: "screen intro" "screen chapters";
+}
+.film-intro { grid-area: intro; align-self: end; }
+.film-index { grid-area: chapters; }
+.film-screen { grid-area: screen; align-self: center; }
+.film p, .demo p {
+  color: var(--mist);
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0;
+}
+.film .film-label, .demo .film-label {
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: .18em;
+}
+.film-label span { display: flex; gap: 12px; align-items: center; font: 10px system-ui, sans-serif; }
+.film-label span::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+.film-intro h2, .demo-copy h2 {
+  margin: 12px 0;
+  font-size: clamp(38px, 3.8vw, 60px);
+  letter-spacing: .12em;
+  color: inherit;
+}
+.film-frame { position: relative; box-shadow: 0 24px 56px #061e1c70; }
+.film video, .demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #0b201e;
+}
+.film-frame .film-cover:not([hidden]) {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-content: end;
+  align-items: center;
+  text-align: left;
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 4%;
+  color: #fff8e7;
+  font-size: 14px;
+  letter-spacing: .12em;
+  background: linear-gradient(transparent 70%, #081e1fbd);
+}
+.film-cover span:last-child { margin-left: auto; font: 13px system-ui, sans-serif; }
+.chapters button {
+  display: grid;
+  grid-template-columns: 20% auto 1fr auto 12px;
+  align-items: center;
+  gap: clamp(10px, 1vw, 20px);
+  text-align: left;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  padding: 10px 0;
+  color: var(--mist);
+  font-size: 13px;
+  transition: background .25s;
+}
+.chapters button:last-child { border-bottom: 1px solid var(--hairline); }
+.chapters img { width: 100%; aspect-ratio: 1.95; object-fit: cover; }
+.chapters strong {
+  font: 20px/1.25 "Songti SC", SimSun, serif;
+  letter-spacing: .08em;
+  color: #fbf6e7;
+}
+.chapters time { font: 12px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.chapters button::after { width: 8px; height: 10px; color: var(--gold); }
+.chapters button:hover, .chapters [aria-current] { background: #f4d69810; }
+.chapters [aria-current] strong, .chapters [aria-current] time { color: var(--gold); }
+.chapters [aria-current]::after {
+  clip-path: polygon(0 30%, 25% 30%, 25% 100%, 40% 100%, 40% 0, 60% 0, 60% 100%, 75% 100%, 75% 50%, 100% 50%, 100% 100%, 0 100%);
+}
+.film-links { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 12px; }
+.film-links .demo-link { gap: 6px; }
+.demo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: .06em;
+}
+.demo-link span { font-size: 17px; }
+.demo-link:hover, .media-error a { text-decoration: underline; text-underline-offset: 4px; }
+.film :focus-visible, .demo :focus-visible {
+  outline: 2px solid #f4d698;
+  outline-offset: 2px;
+}
+.film-frame :focus-visible { outline-offset: -3px; }
+
+/* 项目介绍页 */
+.demo {
+  scroll-margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(296px, 1fr);
+  align-items: center;
+  gap: clamp(30px, 3vw, 56px);
+  padding: clamp(26px, 4vw, 64px);
+  margin: 50px auto;
+}
+.demo video { aspect-ratio: 912 / 544; }
+.demo video:not([controls]) { object-fit: cover; }
+.demo-copy h2 { font-size: clamp(26px, 2.3vw, 39px); letter-spacing: .05em; }
+.film-music {
+  margin-top: 24px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.film-music h3 { width: 100%; margin: 20px 0 2px; font-size: 19px; }
+.film-music button { border-color: var(--hairline); padding: 9px 12px; }
+.film-music button:hover { color: var(--gold); }
+.film-music label { display: flex; align-items: center; gap: 10px; }
+.film-music input { padding: 0; width: 110px; accent-color: var(--gold); }
+.film-music #audioStatus { color: var(--mist); }
+
+@media (max-width: 960px) {
+  .film-layout, .demo { grid-template-columns: minmax(0, 1fr); }
+  .film-layout { grid-template-areas: "intro" "screen" "chapters"; width: min(88%, 740px); }
+  .film-intro br { display: none; }
+  .chapters { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; }
+  .chapters button:nth-child(3) { border-bottom: 1px solid var(--hairline); }
+}
+@media (max-width: 720px) {
+  .film-layout { padding: 42px 0; gap: 18px; }
+  .film-intro h2 { margin: 6px 0; font-size: 34px; }
+  .film-intro br { display: block; }
+  .chapters { display: block; }
+  .chapters button:nth-child(3) { border-bottom: 0; }
+  .chapters button { gap: 4%; font-size: 12px; }
+  .chapters strong { font-size: 18px; }
+  .film-frame .film-cover:not([hidden]) { font-size: 12px; gap: 9px; padding-bottom: 3%; }
+  .film-cover .play-mark { width: 33px; }
+  .demo { padding: 0; gap: 0; }
+  .demo-copy { padding: 24px 6%; }
+}
